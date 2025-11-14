@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yolos-train-deploy"
+version = "0.1.0"
+description = "Simple example demonstrating YOLOS model training and deployment"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=1.13,<3.0",
+    "torchvision>=0.14,<1.0",
+    "transformers>=4.26,<5.0",
+    "Pillow>=9.0,<11.0",
+    "albumentations>=1.3.0",
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "pre-commit>=3.0.0",
+    "commitizen>=3.0.0",
+]
+
+[project.scripts]
+train-yolos = "yolos_train_deploy.training:main"
+run-inference = "yolos_train_deploy.inference:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["yolos_train_deploy*"]
+
+[tool.ruff]
+line-length = 100
+exclude = ["tests/data", "build", "dist", ".venv", "venv", "__pycache__", "*.egg-info"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "C4", "SIM", "TID"]
+ignore = ["E501"]  # no need if using Ruff formatter
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+strict = true
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+tag_format = "v$version"
